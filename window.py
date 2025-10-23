@@ -9,11 +9,11 @@ class Window_class:
 
 	def __init__(self):
 		# --- init plot --------------
-		self.fig = plt.figure(figsize=(8, 4))
+		self.fig = plt.figure(figsize=(8, 3.5))
 		
 		mngr = plt.get_current_fig_manager()
 		mngr.window.geometry("+50+100")
-		self.fig.suptitle('Slave 1 PPC')
+		self.fig.suptitle('Slave 2 PPC')
 
 		# create axis
 		self.ax1 = self.fig.add_subplot(121)
@@ -25,7 +25,7 @@ class Window_class:
 
 		# set label names
 		self.ax1.set_xlabel("t")
-		self.ax1.set_ylabel("(p.u)")
+		self.ax1.set_ylabel("(MW)")
 		self.ax2.set_xlabel("t")
 		self.ax2.set_ylabel("(p.u)")
 
@@ -35,18 +35,18 @@ class Window_class:
 
 		# set axis limits
 		self.ax1.set_xlim(0, xmax)
-		self.ax1.set_ylim(-0.1, 1.1)
+		self.ax1.set_ylim(-3, 33)
 		self.ax2.set_xlim(0, xmax)
-		self.ax2.set_ylim(-0.4, 0.4)
+		self.ax2.set_ylim(-10, 10)
 
 		self.ln11, = self.ax1.plot([], [], "r-", label='master')
-		self.ln12, = self.ax1.plot([], [], "b-", label='dev1')
-		self.ln13, = self.ax1.plot([], [], "g-", label='dev2')
+		self.ln12, = self.ax1.plot([], [], "b-", label='dev3')
+		self.ln13, = self.ax1.plot([], [], "g-", label='dev4')
 		self.ax1.legend(handles=[self.ln11, self.ln12, self.ln13])
 
 		self.ln21, = self.ax2.plot([], [], "r-", label='master')
-		self.ln22, = self.ax2.plot([], [], "b-", label='dev1')
-		self.ln23, = self.ax2.plot([], [], "g-", label='dev2')
+		self.ln22, = self.ax2.plot([], [], "b-", label='dev3')
+		self.ln23, = self.ax2.plot([], [], "g-", label='dev4')
 		self.ax2.legend(handles=[self.ln21, self.ln22, self.ln23])
 
 		self.fig.tight_layout(pad=2.0)
